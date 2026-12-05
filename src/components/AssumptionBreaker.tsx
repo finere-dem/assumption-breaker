@@ -87,17 +87,26 @@ export function AssumptionBreaker() {
       const hypothesis = s.hypotheses.find((h) => h.id === id);
       if (!hypothesis) continue;
       setStatus((st) => ({ ...st, [id]: "loading" }));
-      try {
-        const r = await post<{ result: HypothesisEvidence; usage: Usage[] }>("/api/evidence", {
-          idea: s.idea,
-          hypothesis,
-          lang: s.lang,
-        });
-        addUsage(r.usage);
-        update((cur) => ({ evidence: { ...cur.evidence, [id]: r.result } }));
-        setStatus((st) => Object.fromEntries(Object.entries(st).filter(([k]) => k !== id)));
-      } catch {
-        setStatus((st) => ({ ...st, [id]: "error" }));
+      // Free-tier quotas refill every minute: wait and retry quietly before showing an error.
+      for (let attempt = 0; ; attempt++) {
+        try {
+          const r = await post<{ result: HypothesisEvidence; usage: Usage[] }>("/api/evidence", {
+            idea: s.idea,
+            hypothesis,
+            lang: s.lang,
+          });
+          addUsage(r.usage);
+          update((cur) => ({ evidence: { ...cur.evidence, [id]: r.result } }));
+          setStatus((st) => Object.fromEntries(Object.entries(st).filter(([k]) => k !== id)));
+          break;
+        } catch {
+          if (attempt < 2) {
+            await new Promise((done) => setTimeout(done, 25_000));
+            continue;
+          }
+          setStatus((st) => ({ ...st, [id]: "error" }));
+          break;
+        }
       }
     }
   }

@@ -3,7 +3,8 @@
 // enough for a demo, not a security boundary.
 
 const WINDOW_MS = 10 * 60_000;
-const MAX_REQUESTS = 25;
+// A full run with 5 assumptions and a few retries is about 15 requests.
+const MAX_REQUESTS = 60;
 const hits = new Map<string, number[]>();
 
 export function tooManyRequests(request: Request): Response | null {

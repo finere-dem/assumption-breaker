@@ -36,7 +36,7 @@ const en = {
 
   evidenceTitle: "What the evidence says",
   checkpointEvidence: "The agent shows evidence, not conclusions. Open the sources, and dismiss anything that does not really apply to your idea: the signal updates.",
-  searching: "Searching and reading sources...",
+  searching: "Searching and reading sources... (if the free models are busy, the agent waits and retries on its own)",
   evidenceHelpTitle: "How to read this page",
   evidenceHelp: [
     "For each assumption, the agent searched the web and forums for facts that could prove it wrong, then read the sources.",
@@ -153,7 +153,7 @@ const fr: Dict = {
 
   evidenceTitle: "Ce que disent les preuves",
   checkpointEvidence: "L'agent montre des preuves, pas des conclusions. Ouvre les sources et écarte ce qui ne s'applique pas vraiment à ton idée : le signal se met à jour.",
-  searching: "Recherche et lecture des sources...",
+  searching: "Recherche et lecture des sources... (si les modèles gratuits sont saturés, l'agent patiente et réessaie tout seul)",
   evidenceHelpTitle: "Comment lire cette page",
   evidenceHelp: [
     "Pour chaque hypothèse, l'agent a cherché sur le web et les forums des faits qui pourraient la contredire, puis il a lu les sources.",
