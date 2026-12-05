@@ -26,7 +26,7 @@ export type Session = {
   usage: Usage[];
 };
 
-export const MAX_RANKED = 3;
+export const MAX_RANKED = 5;
 export const MIN_REASON = 40;
 
 export function emptySession(lang: Lang = "en"): Session {

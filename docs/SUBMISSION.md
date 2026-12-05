@@ -16,10 +16,10 @@ We wanted the opposite: an agent that does the slow research work, and then hand
 ## What it does
 
 1. **Idea.** The founder describes the idea in a few sentences.
-2. **Assumptions.** The agent lists 5 to 7 assumptions that must be true for the idea to work (desirability, feasibility, viability), with why each one is uncertain and what happens if it is wrong. **The founder edits, adds, picks and ranks up to 3.** Nothing continues until they do.
+2. **Assumptions.** The agent lists 5 to 7 assumptions that must be true for the idea to work (desirability, feasibility, viability), with why each one is uncertain and what happens if it is wrong. **The founder edits, adds, picks and ranks up to 5.** Nothing continues until they do.
 3. **Evidence.** For each ranked assumption, the agent plans searches designed to *disprove* it, reads the sources, and returns evidence **for and against**, each with a verbatim quote (translated if needed) and its link. The founder can dismiss any piece of evidence; the signal is recomputed.
 4. **Interviews.** The agent writes an interview guide following *The Mom Test* (past behaviour, no pitching, no "would you buy?") and lists the tempting questions to avoid. **The founder talks to real people.** They paste their notes and a bias detector flags leading questions, hypotheticals, pitching, compliments taken as evidence, vague answers, and conclusions the facts do not back. It also extracts the facts actually learned.
-5. **Verdict.** A summary of web and field evidence per assumption. **The founder chooses continue, pivot or stop and must write why.** The full report downloads as Markdown.
+5. **Verdict.** A summary of web and field evidence per assumption. **The founder chooses continue, pivot or stop and must write why.** The full report downloads as a PDF (Markdown also available).
 
 ## How we built it
 

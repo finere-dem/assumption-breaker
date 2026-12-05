@@ -28,6 +28,14 @@ export function StepEvidence({
     <section className="flex flex-col gap-5">
       <h2 className="text-lg font-semibold">{t.evidenceTitle}</h2>
       <Checkpoint>{t.checkpointEvidence}</Checkpoint>
+      <details open className="rounded-xl border border-line bg-white p-4 text-sm">
+        <summary className="cursor-pointer font-semibold">{t.evidenceHelpTitle}</summary>
+        <ol className="mt-3 flex list-decimal flex-col gap-1.5 pl-5 text-ink/80">
+          {t.evidenceHelp.map((line) => (
+            <li key={line}>{line}</li>
+          ))}
+        </ol>
+      </details>
 
       {session.ranked.map((id, i) => {
         const h = session.hypotheses.find((x) => x.id === id);
@@ -93,7 +101,10 @@ export function StepEvidence({
                                     {t.original} : “{e.quote}”
                                   </p>
                                 )}
-                                <p className="text-xs text-ink/70">{e.why}</p>
+                                <p className="text-xs text-ink/70">
+                                  <span className="font-semibold">{t.whyLabel}</span>
+                                  {e.why}
+                                </p>
                                 <div className="flex items-center justify-between gap-2 text-xs">
                                   <a
                                     href={e.url}
