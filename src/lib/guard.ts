@@ -3,7 +3,7 @@
 // enough for a demo, not a security boundary.
 
 const WINDOW_MS = 10 * 60_000;
-// A full run with 5 assumptions and a few retries is about 15 requests.
+// A full run with 3 assumptions and a few retries is about 10 requests.
 const MAX_REQUESTS = 60;
 const hits = new Map<string, number[]>();
 

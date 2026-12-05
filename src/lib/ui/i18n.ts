@@ -22,7 +22,7 @@ const en = {
   thinking: "The agent is listing what must be true for your idea to work...",
 
   assumptionsTitle: "Which assumptions are the riskiest?",
-  checkpoint1: "Your call. The agent proposes, you decide. Pick up to 5 assumptions to test (3 is a good start, each extra one adds about 30 seconds), in order of risk (1 = the one that would kill the idea first). Edit any wording that does not fit.",
+  checkpoint1: "Your call. The agent proposes, you decide. Pick up to 3 assumptions to test, in order of risk (1 = the one that would kill the idea first). Edit any wording that does not fit.",
   whyRisky: "Why it is uncertain",
   ifWrong: "If it is wrong",
   test: "Test this",
@@ -139,7 +139,7 @@ const fr: Dict = {
   thinking: "L'agent liste ce qui doit être vrai pour que ton idée marche...",
 
   assumptionsTitle: "Quelles hypothèses sont les plus risquées ?",
-  checkpoint1: "C'est toi qui décides. L'agent propose, tu choisis. Garde jusqu'à 5 hypothèses à tester (3 suffisent pour commencer, chacune en plus ajoute environ 30 secondes), par ordre de risque (1 = celle qui tuerait l'idée en premier). Corrige la formulation si besoin.",
+  checkpoint1: "C'est toi qui décides. L'agent propose, tu choisis. Garde jusqu'à 3 hypothèses à tester, par ordre de risque (1 = celle qui tuerait l'idée en premier). Corrige la formulation si besoin.",
   whyRisky: "Pourquoi c'est incertain",
   ifWrong: "Si c'est faux",
   test: "Tester",
