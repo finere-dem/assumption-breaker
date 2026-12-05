@@ -1,3 +1,4 @@
+import { z } from "zod";
 import { chatJson, type Usage } from "../llm";
 import { searchEvidence, type Source } from "../search";
 import {
@@ -127,6 +128,8 @@ export async function gatherEvidence(
     });
   }
 
+  await translateMissing(evidence, lang, usage);
+
   return {
     result: {
       hypothesisId: hypothesis.id,
@@ -139,4 +142,41 @@ export async function gatherEvidence(
     },
     usage,
   };
+}
+
+// The classifier sometimes forgets to translate a quote. English quotes shown
+// to a French-speaking founder get one batched translation call; if that call
+// fails, the original quote is still shown (it is verified, just untranslated).
+const ENGLISH_WORDS = new Set(["the", "and", "of", "to", "is", "are", "that", "with", "for", "we", "they", "was", "were", "this", "not"]);
+
+function looksEnglish(text: string): boolean {
+  const words = text.toLowerCase().match(/[a-z']+/g) ?? [];
+  return words.filter((w) => ENGLISH_WORDS.has(w)).length >= 2;
+}
+
+const TranslationSchema = z.object({ translations: z.array(z.string()) });
+
+export async function translateMissing(evidence: EvidenceItem[], lang: Lang, usage: Usage[]) {
+  if (lang === "en") return;
+  const todo = evidence.filter((e) => !e.translation && looksEnglish(e.quote));
+  if (todo.length === 0) return;
+  try {
+    const r = await chatJson(
+      [
+        {
+          role: "system",
+          content: `Translate each quote faithfully into ${LANGS[lang]}. Keep numbers, units and currencies exactly. Return JSON {"translations": [...]} with one string per quote, in the same order.`,
+        },
+        { role: "user", content: JSON.stringify(todo.map((e) => e.quote)) },
+      ],
+      TranslationSchema,
+    );
+    usage.push(...r.usage);
+    todo.forEach((e, i) => {
+      const t = r.data.translations[i]?.trim();
+      if (t) e.translation = t;
+    });
+  } catch {
+    // Keep the untranslated, verified quote.
+  }
 }
